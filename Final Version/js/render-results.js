@@ -112,7 +112,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
     const uniqSearchOpts = key => [...new Set(rows.map(r => getVal(r, key)).filter(v => v != null && v !== ''))].sort();
     const mkSearchSelect = (id, label, opts) => `
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
         <select id="${id}" onchange="applySearchFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
           <option value="">All</option>
@@ -188,7 +188,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
     const uniqOpts = key => [...new Set(rows.map(r => getVal(r, key)).filter(v => v != null && v !== ''))].sort();
     const mkSelect = (id, label, opts) => `
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
         <select id="${id}" onchange="applyCountFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
           <option value="">All</option>
@@ -221,7 +221,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
     const checkOpts = key => [...new Set(rows.map(r => getVal(r, key)).filter(v => v != null && v !== '' && v !== '—'))].sort();
     const checkSelect = (id, label, opts) => `
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
         <select id="${id}" onchange="applyCheckFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:130px;">
           <option value="">All</option>
@@ -301,7 +301,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
     </div>
     <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:10px 0 4px;">
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Item ID</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Item ID</div>
         <select id="packroll-filter-itemid" onchange="applyPackrollFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:130px;">
           <option value="">All</option>
@@ -309,7 +309,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">PO</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">PO</div>
         <div id="packroll-po-display"
           style="background:var(--surface2);border:1px solid var(--border);font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:6px;min-width:120px;letter-spacing:0.04em;">${poDisplayContent}</div>
       </div>
@@ -324,7 +324,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
     const uniqCompanies = [...new Set(rows.map(r => getVal(r, 'Company')).filter(v => v != null && v !== ''))].sort();
     const mkItemSelect = (id, label, opts) => `
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
         <select id="${id}" onchange="applyItemFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
           <option value="">All</option>
@@ -351,7 +351,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
     const uniqUModules   = [...new Set(rows.map(r => getVal(r, 'MODULETYPE')).filter(v => v != null && v !== ''))].sort();
     const mkUnitSelect = (id, label, opts) => `
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
         <select id="${id}" onchange="applyUnitFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:130px;">
           <option value="">All</option>
@@ -359,7 +359,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
         </select>
       </div>`;
     summaryHTML = `<div class="summary-row">
-      <div class="summary-card"><div class="summary-label">Total Rows</div><div class="summary-value" style="color:#818cf8;" id="unit-line-count">${rows.length}</div></div>
+      <div class="summary-card"><div class="summary-label">Total Rows</div><div class="summary-value" style="color:var(--text-primary);" id="unit-line-count">${rows.length}</div></div>
       <div class="summary-card"><div class="summary-label">Companies</div><div class="summary-value" id="unit-summary-companies">${uniqUCompanies.length}</div></div>
       <div class="summary-card"><div class="summary-label">Module Types</div><div class="summary-value" id="unit-summary-modules">${uniqUModules.length}</div></div>
     </div>
@@ -393,7 +393,7 @@ function renderResults(rows, po, serverTotalQty, serverTotalAmount, raw = {}) {
     <div class="results-meta">
       <span class="results-count">Showing <strong>${rows.length}</strong> row${rows.length !== 1 ? 's' : ''} for ${poLabel} <strong>${po}</strong>${missingPOsHTML}</span>
       <span class="tag ${modeInfo.tagClass}">${modeInfo.label}</span>
-      ${mode === 'unit' ? `<button onclick="showUnitSummary()" style="margin-left:auto;padding:5px 14px;background:var(--surface2);border:1px solid #818cf8;color:#818cf8;font-family:var(--mono);font-size:11px;border-radius:6px;cursor:pointer;letter-spacing:0.05em;font-weight:600;transition:all 0.15s;" onmouseover="this.style.background='rgba(129,140,248,0.1)'" onmouseout="this.style.background='var(--surface2)'">≡ Summarize</button>` : ''}
+      ${mode === 'unit' ? `<button onclick="showUnitSummary()" style="margin-left:auto;padding:5px 14px;background:var(--surface2);border:1px solid var(--border-accent);color:var(--accent);font-family:var(--mono);font-size:11px;border-radius:6px;cursor:pointer;letter-spacing:0.05em;font-weight:600;transition:all 0.15s;" onmouseover="this.style.background='rgba(129,140,248,0.1)'" onmouseout="this.style.background='var(--surface2)'">≡ Summarize</button>` : ''}
       <button onclick="exportToExcel()" style="${mode === 'unit' ? '' : 'margin-left:auto;'}padding:5px 14px;background:var(--surface2);border:1px solid var(--green);color:var(--green);font-family:var(--mono);font-size:11px;border-radius:6px;cursor:pointer;letter-spacing:0.05em;font-weight:600;transition:all 0.15s;" onmouseover="this.style.background='var(--green-glow)'" onmouseout="this.style.background='var(--surface2)'">⬇ Export Excel</button>
     </div>
     <div class="table-wrap">

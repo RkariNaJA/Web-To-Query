@@ -204,7 +204,7 @@ function renderCompare(stagingRows, axRows, po, stagingSource = 'search') {
   };
   const mkCompareSelect = (id, label, opts) => `
     <div style="display:flex;flex-direction:column;gap:4px;">
-      <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
       <select id="${id}" onchange="applyCompareFilter()"
         style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
         <option value="">All</option>
@@ -218,7 +218,7 @@ function renderCompare(stagingRows, axRows, po, stagingSource = 'search') {
       <span class="results-count">
         Comparing PO <strong>${po}</strong> —
         <span style="color:var(--accent)" id="compare-staging-count">${stagingRows.length} Staging</span>
-        <span style="font-family:var(--mono);font-size:10px;color:var(--text-dim);">(${stagingSource === 'find' ? 'via SEARCH PO — fallback' : 'via SEARCH BOTPO'})</span> vs
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);">(${stagingSource === 'find' ? 'via SEARCH PO — fallback' : 'via SEARCH BOTPO'})</span> vs
         <span style="color:var(--purple)">${axRows.length} AX Lines</span>
       </span>
       <span class="tag tag-compare">COMPARE PO</span>

@@ -3,8 +3,8 @@
    ================================================================ */
 aside {
   border-right: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
-  padding: 16px 0;
+  background: var(--surface);
+  padding: 8px 0 0;
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -12,124 +12,53 @@ aside {
 }
 
 .sidebar-section-label {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--text-dim);
-  padding: 14px 20px 5px;
+  padding: 14px 20px 6px;
   text-transform: uppercase;
 }
 
+/* Nav items are <button>s so Tab / Enter / Space work for free */
 .nav-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 20px;
-  cursor: pointer;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 20px 6px 18px;
+  background: none;
+  border: none;
   border-left: 2px solid transparent;
-  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: 12.5px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   color: var(--text-muted);
-  position: relative;
-  letter-spacing: 0.01em;
+  text-align: left;
 }
 
 .nav-item:hover {
-  background: linear-gradient(90deg, var(--surface3) 0%, transparent 80%);
+  background: var(--surface2);
   color: var(--text);
-  border-left-color: var(--border-bright);
 }
 
-/* Active nav — colour per mode */
-.nav-item.active-search {
+.nav-item:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Active: one treatment for every mode. The label says which mode it is;
+   colour only says "this is where you are". */
+.nav-item[aria-current="page"] {
   border-left-color: var(--accent);
-  background: linear-gradient(90deg, rgba(91, 156, 246, 0.11) 0%, transparent 75%);
-  color: var(--accent-bright);
-  box-shadow: inset 2px 0 10px rgba(91, 156, 246, 0.08);
+  background: var(--accent-glow);
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
-.nav-item.active-find {
-  border-left-color: #a3e635;
-  background: linear-gradient(90deg, rgba(163, 230, 53, 0.09) 0%, transparent 75%);
-  color: #a3e635;
-  box-shadow: inset 2px 0 10px rgba(163, 230, 53, 0.06);
-}
-
-.nav-item.active-list {
-  border-left-color: var(--red);
-  background: linear-gradient(90deg, rgba(255, 107, 114, 0.09) 0%, transparent 75%);
-  color: var(--red);
-  box-shadow: inset 2px 0 10px rgba(255, 107, 114, 0.06);
-}
-
-.nav-item.active-count {
-  border-left-color: var(--purple);
-  background: linear-gradient(90deg, rgba(167, 139, 250, 0.09) 0%, transparent 75%);
-  color: var(--purple);
-  box-shadow: inset 2px 0 10px rgba(167, 139, 250, 0.06);
-}
-
-.nav-item.active-update {
-  border-left-color: var(--orange);
-  background: linear-gradient(90deg, rgba(251, 146, 60, 0.09) 0%, transparent 75%);
-  color: var(--orange);
-  box-shadow: inset 2px 0 10px rgba(251, 146, 60, 0.06);
-}
-
-.nav-item.active-packroll {
-  border-left-color: var(--orange);
-  background: linear-gradient(90deg, rgba(251, 146, 60, 0.09) 0%, transparent 75%);
-  color: var(--orange);
-  box-shadow: inset 2px 0 10px rgba(251, 146, 60, 0.06);
-}
-
-.nav-item.active-compare {
-  border-left-color: var(--teal);
-  background: linear-gradient(90deg, rgba(45, 212, 191, 0.09) 0%, transparent 75%);
-  color: var(--teal);
-  box-shadow: inset 2px 0 10px rgba(45, 212, 191, 0.06);
-}
-
-.nav-item.active-check {
-  border-left-color: var(--green);
-  background: linear-gradient(90deg, rgba(62, 207, 142, 0.09) 0%, transparent 75%);
-  color: var(--green);
-  box-shadow: inset 2px 0 10px rgba(62, 207, 142, 0.06);
-}
-
-.nav-item.active-updatestaging {
-  border-left-color: var(--yellow);
-  background: linear-gradient(90deg, rgba(240, 192, 96, 0.09) 0%, transparent 75%);
-  color: var(--yellow);
-  box-shadow: inset 2px 0 10px rgba(240, 192, 96, 0.06);
-}
-
-.nav-item.active-searchdbc {
-  border-left-color: #38bdf8;
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.09) 0%, transparent 75%);
-  color: #38bdf8;
-  box-shadow: inset 2px 0 10px rgba(56, 189, 248, 0.06);
-}
-
-.nav-item.active-comparedbc {
-  border-left-color: #e879f9;
-  background: linear-gradient(90deg, rgba(232, 121, 249, 0.09) 0%, transparent 75%);
-  color: #e879f9;
-  box-shadow: inset 2px 0 10px rgba(232, 121, 249, 0.06);
-}
-
-.nav-item.active-item {
-  border-left-color: #f472b6;
-  background: linear-gradient(90deg, rgba(244, 114, 182, 0.09) 0%, transparent 75%);
-  color: #f472b6;
-  box-shadow: inset 2px 0 10px rgba(244, 114, 182, 0.06);
-}
-
-.nav-item.active-unit {
-  border-left-color: #818cf8;
-  background: linear-gradient(90deg, rgba(129, 140, 248, 0.09) 0%, transparent 75%);
-  color: #818cf8;
-  box-shadow: inset 2px 0 10px rgba(129, 140, 248, 0.06);
+.nav-item[aria-current="page"] .nav-icon {
+  color: var(--accent);
+  opacity: 1;
 }
 
 .nav-icon {
@@ -137,21 +66,34 @@ aside {
   font-size: 13px;
   width: 18px;
   text-align: center;
-  opacity: 0.75;
+  opacity: 0.8;
   flex-shrink: 0;
 }
 
 .nav-badge {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 9px;
-  padding: 2px 7px;
+  font-size: var(--fs-label);
+  padding: 1px 7px;
   border-radius: 4px;
   background: var(--surface3);
   color: var(--text-muted);
-  border: 1px solid var(--border);
-  letter-spacing: 0.06em;
   min-width: 30px;
   text-align: center;
 }
 
+/* ── Footer: webhook endpoint ── */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.sidebar-footer span {
+  color: var(--text-muted);
+  word-break: break-all;
+}

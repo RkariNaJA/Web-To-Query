@@ -1,32 +1,30 @@
 // ── Theme ───────────────────────────────────────────────────────────
-(function () {
-  const saved = localStorage.getItem('po_theme');
-  if (saved && saved !== 'dark') {
-    document.documentElement.setAttribute('data-theme', saved);
-  }
-})();
+// Light/dark follows the OS (prefers-color-scheme) — no in-app switch.
+// Space is the one opt-in theme, remembered in po_space. po_theme mirrors
+// whatever is applied, because reports.js reads it to theme its exports.
+const systemLight = window.matchMedia('(prefers-color-scheme: light)');
 
-function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme') || 'dark';
-  const next = current === 'light' ? 'dark' : 'light';
-  if (next === 'dark') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', next);
-  }
-  localStorage.setItem('po_theme', next);
+function applyAppearance() {
+  const theme = localStorage.getItem('po_space') === '1'
+    ? 'space'
+    : (systemLight.matches ? 'light' : 'dark');
+  if (theme === 'dark') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('po_theme', theme);
+  const btn = document.getElementById('space-theme-btn');
+  if (btn) btn.setAttribute('aria-pressed', String(theme === 'space'));
 }
 
 function toggleSpaceTheme() {
-  const current = document.documentElement.getAttribute('data-theme') || 'dark';
-  if (current === 'space') {
-    document.documentElement.setAttribute('data-theme', 'light');
-    localStorage.setItem('po_theme', 'light');
-  } else {
-    document.documentElement.setAttribute('data-theme', 'space');
-    localStorage.setItem('po_theme', 'space');
-  }
+  if (localStorage.getItem('po_space') === '1') localStorage.removeItem('po_space');
+  else localStorage.setItem('po_space', '1');
+  applyAppearance();
 }
+
+// Carry over a Space choice saved by earlier builds (they kept it in po_theme).
+if (localStorage.getItem('po_theme') === 'space') localStorage.setItem('po_space', '1');
+systemLight.addEventListener('change', applyAppearance);
+applyAppearance();
 
 // ── State ──────────────────────────────────────────────────────────
 let mode = 'search';

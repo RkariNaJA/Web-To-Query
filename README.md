@@ -134,7 +134,7 @@ Reading it left to right explains the whole contract:
   item *per season per colour*, with that row's POs and sizes comma-joined into a cell each — so a
   row splits only where a value genuinely differs. Both carry the colour code and its name.
 - **Query history**, kept client-side, so re-running yesterday's check is one click.
-- **Three themes** — dark, light and `space` — set on `data-theme` and remembered.
+- **Follows your system light/dark setting**, with an opt-in `space` theme.
 - **Full-error popup** for rows whose error text is far too long for a cell.
 - **4-decimal quantities** wherever a fractional qty is real, so `0.2438` is never displayed as `0`.
 
@@ -173,7 +173,7 @@ npm install && npm run dev
 
 | | |
 |---|---|
-| **The app** | [`Final Version/`](Final%20Version) — plain JS, 14 modules loaded as ordinary scripts (no bundler, no imports), 14 stylesheets |
+| **The app** | [`Final Version/`](Final%20Version) — plain JS, 14 modules loaded as ordinary scripts (no bundler, no imports), 13 stylesheets |
 | **Dispatch** | [`js/core.js`](Final%20Version/js/core.js) holds the `MODES` table, the `QUERY_TYPES` overrides and `isStagingSearch()` · [`js/query.js`](Final%20Version/js/query.js) runs each mode, including the two parallel compares |
 | **Transport** | [`js/utils.js`](Final%20Version/js/utils.js) — `fetchQuery()` builds the request body, throws on non-2xx, and strips n8n's empty filler row so "no data" doesn't count as one row |
 | **Renderers** | one per shape: results, DBC header+lines, Staging vs AX, Staging vs DBC — modes that share a shape share a renderer, so `find` reuses everything `search` draws, down to the `#search-tbody` its filters target |

@@ -8,7 +8,7 @@ if (savedPO) document.getElementById('po-input').value = savedPO;
 });
 
 const savedMode = localStorage.getItem('po_mode');
-if (savedMode && MODES[savedMode]) setMode(savedMode);
+setMode(savedMode && MODES[savedMode] ? savedMode : 'search');
 
 updateSQLPreview();
 updateEndpointDisplay();

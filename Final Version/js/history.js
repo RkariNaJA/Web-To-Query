@@ -6,11 +6,12 @@ function addHistory(po, m, count) {
 }
 function renderHistory() {
   document.getElementById('history-list').innerHTML = history.map(h => `
-    <div class="history-item" onclick="restoreHistory('${h.po}','${h.mode}')">
-      <div class="history-dot ${h.mode}"></div>
-      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;">${h.po}</span>
-      <span style="font-size:10px;color:var(--text-dim);">${h.count}</span>
-    </div>`).join('');
+    <button class="history-item" type="button" title="${(MODES[h.mode] || {}).label || h.mode}"
+      onclick="restoreHistory('${h.po}','${h.mode}')">
+      <span class="history-dot" aria-hidden="true"></span>
+      <span class="history-po">${h.po}</span>
+      <span class="history-count">${h.count}</span>
+    </button>`).join('');
 }
 function restoreHistory(po, m) {
   document.getElementById('po-input').value = po;

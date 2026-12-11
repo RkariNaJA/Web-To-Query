@@ -2,39 +2,6 @@
    SPACE THEME  —  Cosmic Deep Purple
    ================================================================ */
 
-/* ── Space button ── */
-.space-theme-btn {
-  position: relative;
-  width: 30px;
-  height: 26px;
-  background: var(--surface3);
-  border: 1px solid var(--border-accent);
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  flex-shrink: 0;
-  transition: border-color 0.25s, color 0.25s, box-shadow 0.25s, background 0.25s;
-  letter-spacing: 0;
-}
-
-.space-theme-btn:hover {
-  border-color: #8b5cf6;
-  color: #c77dff;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
-}
-
-html[data-theme="space"] .space-theme-btn {
-  border-color: #8b5cf6;
-  color: #e0aaff;
-  background: rgba(139, 92, 246, 0.12);
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.35), inset 0 0 8px rgba(199, 125, 255, 0.08);
-}
-
 /* ── Variables ── */
 html[data-theme="space"] {
   --bg: #07051a;
@@ -47,11 +14,12 @@ html[data-theme="space"] {
 
   --text-primary: #f0ecff;
   --text: #c8bbf0;
-  --text-muted: #7e6db5;
-  --text-dim: #3a2f68;
+  --text-muted: #a595d8;     /* 7.3:1 */
+  --text-dim: #8f82c4;       /* 5.4:1 on surface2 */
 
   --accent: #c77dff;
   --accent-bright: #e0aaff;
+  --accent-fill: #7b2fbe;    /* white text 7.0:1 */
   --accent-glow: rgba(199, 125, 255, 0.15);
   --accent-glow-strong: rgba(199, 125, 255, 0.35);
 
@@ -145,30 +113,12 @@ html[data-theme="space"] header {
   border-bottom-color: #3d3070;
 }
 
-html[data-theme="space"] header::before {
-  background: linear-gradient(90deg,
-    #9d4edd, #c77dff, #7b2fbe, #e0aaff, #9d4edd);
-}
-
-html[data-theme="space"] header::after {
-  background: radial-gradient(ellipse at 60px center, rgba(199, 125, 255, 0.08) 0%, transparent 70%);
-}
-
 html[data-theme="space"] .logo-icon {
   background: linear-gradient(135deg, #9d4edd 0%, #7b2fbe 100%);
-  box-shadow:
-    0 0 0 1px rgba(199, 125, 255, 0.35),
-    0 0 18px rgba(157, 78, 221, 0.45),
-    0 3px 8px rgba(0, 0, 0, 0.5);
 }
 
 html[data-theme="space"] .logo-text {
   color: #e0aaff;
-}
-
-html[data-theme="space"] .status-dot {
-  background: #c77dff;
-  box-shadow: 0 0 6px rgba(199, 125, 255, 0.8);
 }
 
 /* ── Sidebar ── */
@@ -179,23 +129,6 @@ html[data-theme="space"] aside {
 
 html[data-theme="space"] .nav-badge {
   background: #251d4a;
-  color: #7e6db5;
-}
-
-html[data-theme="space"] .history-dot.search      { background: #c77dff; box-shadow: 0 0 4px rgba(199,125,255,0.6); }
-html[data-theme="space"] .history-dot.list        { background: #ff6b9d; }
-html[data-theme="space"] .history-dot.count       { background: #c77dff; }
-html[data-theme="space"] .history-dot.update      { background: #ff9e64; }
-html[data-theme="space"] .history-dot.packroll    { background: #ffe66d; }
-html[data-theme="space"] .history-dot.compare     { background: #c77dff; }
-html[data-theme="space"] .history-dot.searchdbc   { background: #72efdd; }
-html[data-theme="space"] .history-dot.comparedbc  { background: #e0aaff; }
-
-/* ── Theme toggle knob — centers in space mode ── */
-html[data-theme="space"] .toggle-knob {
-  transform: translateX(13px);
-  background: linear-gradient(135deg, #9d4edd 0%, #6b21a8 100%);
-  box-shadow: 0 0 9px rgba(157, 78, 221, 0.75), 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* ── Query bar ── */
@@ -208,7 +141,7 @@ html[data-theme="space"] .po-input {
 
 html[data-theme="space"] .po-input:focus {
   border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15), 0 0 16px rgba(139, 92, 246, 0.12);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
 }
 
 /* ── SQL preview ── */
@@ -236,7 +169,7 @@ html[data-theme="space"] .table-wrap {
 html[data-theme="space"] thead th {
   background: #120f2e;
   border-bottom-color: #3d3070;
-  color: #c77dff;
+  color: #c8bbf0;
 }
 
 html[data-theme="space"] tbody tr:hover { background: rgba(139, 92, 246, 0.05); }
@@ -297,10 +230,6 @@ html[data-theme="space"] .config-panel {
   border-color: #3d3070;
 }
 
-html[data-theme="space"] .config-panel::before {
-  background: linear-gradient(90deg, #9d4edd, #c77dff, #7b2fbe, #e0aaff, #9d4edd);
-}
-
 html[data-theme="space"] .field-input {
   background: #07051a;
   border-color: #3d3070;
@@ -315,7 +244,6 @@ html[data-theme="space"] .field-input:focus {
 html[data-theme="space"] .config-note {
   background: #120f2e;
   border-color: #3d3070;
-  color: #7e6db5;
 }
 
 /* ── Scrollbar ── */
@@ -323,105 +251,9 @@ html[data-theme="space"] ::-webkit-scrollbar-thumb {
   background: #3d3070;
 }
 
-/* ── Run Button — purple ── */
-html[data-theme="space"] .run-btn {
-  background: linear-gradient(135deg, #9d4edd 0%, #7b2fbe 45%, #6b21a8 100%);
-  box-shadow:
-    0 2px 14px rgba(157, 78, 221, 0.45),
-    0 1px 3px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-html[data-theme="space"] .run-btn:hover {
-  box-shadow:
-    0 8px 28px rgba(157, 78, 221, 0.65),
-    0 2px 8px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-html[data-theme="space"] .run-btn:active {
-  box-shadow:
-    0 2px 12px rgba(157, 78, 221, 0.35),
-    0 1px 3px rgba(0, 0, 0, 0.4);
-}
-
-/* ── Save Button — purple ── */
-html[data-theme="space"] .save-btn {
-  background: linear-gradient(135deg, #9d4edd 0%, #6b21a8 100%);
-  box-shadow: 0 2px 14px rgba(157, 78, 221, 0.40);
-}
-
-html[data-theme="space"] .save-btn:hover {
-  box-shadow: 0 6px 22px rgba(157, 78, 221, 0.60);
-}
-
-/* ── SQL preview header accent line — purple/teal ── */
-html[data-theme="space"] .sql-preview-header::after {
-  background: linear-gradient(90deg,
-    #251d4a 0%,
-    rgba(199, 125, 255, 0.55) 30%,
-    rgba(114, 239, 221, 0.35) 70%,
-    #251d4a 100%);
-}
-
-/* ── Active nav items — space palette gradients ── */
-html[data-theme="space"] .nav-item.active-search {
-  background: linear-gradient(90deg, rgba(199, 125, 255, 0.13) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(199, 125, 255, 0.08);
-}
-
-html[data-theme="space"] .nav-item.active-find {
-  background: linear-gradient(90deg, rgba(163, 230, 53, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(163, 230, 53, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-list {
-  background: linear-gradient(90deg, rgba(255, 107, 157, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(255, 107, 157, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-count {
-  background: linear-gradient(90deg, rgba(199, 125, 255, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(199, 125, 255, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-update,
-html[data-theme="space"] .nav-item.active-packroll {
-  background: linear-gradient(90deg, rgba(255, 158, 100, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(255, 158, 100, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-compare {
-  background: linear-gradient(90deg, rgba(114, 239, 221, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(114, 239, 221, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-check {
-  background: linear-gradient(90deg, rgba(114, 239, 221, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(114, 239, 221, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-updatestaging {
-  background: linear-gradient(90deg, rgba(255, 230, 109, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(255, 230, 109, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-searchdbc {
-  background: linear-gradient(90deg, rgba(114, 239, 221, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(114, 239, 221, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-comparedbc {
-  background: linear-gradient(90deg, rgba(224, 170, 255, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(224, 170, 255, 0.06);
-}
-
-html[data-theme="space"] .nav-item.active-item {
-  background: linear-gradient(90deg, rgba(244, 114, 182, 0.11) 0%, transparent 75%);
-  box-shadow: inset 2px 0 10px rgba(244, 114, 182, 0.06);
-}
-
-html[data-theme="space"] .summary-value.pink {
-  color: #ff6b9d;
-  text-shadow: 0 0 12px rgba(255, 107, 157, 0.5);
+/* ── Space button: lit while Space is on ── */
+html[data-theme="space"] .space-theme-btn {
+  border-color: #8b5cf6;
+  color: #e0aaff;
+  background: rgba(139, 92, 246, 0.14);
 }

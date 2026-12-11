@@ -27,41 +27,24 @@
   flex-direction: column;
   gap: 20px;
   animation: fadeUp 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.65),
-    0 0 40px rgba(91, 156, 246, 0.07);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Rainbow top bar on modal */
-.config-panel::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--purple) 50%, var(--teal) 100%);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    transform: translateY(8px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .config-title {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -96,11 +79,9 @@
 }
 
 .field-label {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
 }
 
 .field-input {
@@ -118,7 +99,7 @@
 
 .field-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(91, 156, 246, 0.14);
+  box-shadow: 0 0 0 3px var(--accent-glow-strong);
 }
 
 .field-input::placeholder {
@@ -126,7 +107,7 @@
 }
 
 .config-note {
-  font-size: 10.5px;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   font-family: var(--mono);
   background: var(--surface2);
@@ -141,23 +122,20 @@
 }
 
 .save-btn {
-  padding: 11px;
-  background: linear-gradient(135deg, var(--accent) 0%, #3b7dd8 100%);
+  padding: 10px;
+  background: var(--accent-fill);
   border: none;
   border-radius: 9px;
   color: #fff;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
   cursor: pointer;
-  letter-spacing: 0.08em;
-  transition: all 0.22s ease;
-  box-shadow: 0 2px 14px rgba(91, 156, 246, 0.32);
+  transition: filter 0.15s ease;
 }
 
 .save-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(91, 156, 246, 0.48);
+  filter: brightness(1.12);
 }
 
 /* ================================================================

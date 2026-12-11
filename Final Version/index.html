@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="css/history.css" />
   <link rel="stylesheet" href="css/theme.css" />
   <link rel="stylesheet" href="css/space-theme.css" />
-  <link rel="stylesheet" href="css/depth.css" />
   <link rel="stylesheet" href="css/table-legibility.css" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -37,91 +36,83 @@
       </div>
       <div class="header-divider"></div>
       <span class="header-sub">DMFPURCHLINEENTITY / MSSQL</span>
-      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
-        <button class="space-theme-btn" id="space-theme-btn" onclick="toggleSpaceTheme()" title="Space theme"
-          aria-label="Toggle space theme">✦</button>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Switch theme"
-          aria-label="Toggle light/dark theme">
-          <span class="toggle-icon toggle-moon">☽</span>
-          <span class="toggle-knob"></span>
-          <span class="toggle-icon toggle-sun">☀</span>
-        </button>
-        <button onclick="openConfig()"
-          style="background:var(--surface3);border:1px solid var(--border-accent);color:var(--text-muted);font-family:var(--mono);font-size:10.5px;padding:6px 14px;border-radius:8px;cursor:pointer;letter-spacing:0.09em;transition:all 0.18s;font-weight:600;"
-          onmouseover="this.style.borderColor='var(--border-bright)';this.style.color='var(--text)'"
-          onmouseout="this.style.borderColor='var(--border-accent)';this.style.color='var(--text-muted)'">⚙
-          CONFIG</button>
-        <div
-          style="display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--green);letter-spacing:0.1em;font-weight:600;">
-          <div class="status-dot"></div><span>READY</span>
+      <div class="header-actions">
+        <button class="header-btn space-theme-btn" id="space-theme-btn" type="button" onclick="toggleSpaceTheme()"
+          aria-pressed="false" title="Space theme (otherwise follows your system light/dark setting)">✦ Space</button>
+        <button class="header-btn" type="button" onclick="openConfig()">⚙ Settings</button>
+        <div class="status" id="conn-status" role="status">
+          <span class="status-dot" aria-hidden="true"></span><span id="conn-status-text">Ready</span>
         </div>
       </div>
     </header>
 
     <!-- SIDEBAR -->
     <aside>
-      <div class="sidebar-section-label">Query Mode</div>
-      <div class="nav-item active-search" id="nav-search" onclick="setMode('search')">
-        <span class="nav-icon">⌕</span> Search BotPO (Staging)
+      <nav aria-label="Query modes">
+      <div class="sidebar-section-label">Search</div>
+      <button class="nav-item" type="button" id="nav-search" onclick="setMode('search')">
+        <span class="nav-icon" aria-hidden="true">⌕</span> BotPO (Staging)
         <span class="nav-badge" id="badge-search">—</span>
-      </div>
-      <div class="nav-item" id="nav-find" onclick="setMode('find')">
-        <span class="nav-icon">⌖</span> Search PO (Staging)
+      </button>
+      <button class="nav-item" type="button" id="nav-find" onclick="setMode('find')">
+        <span class="nav-icon" aria-hidden="true">⌖</span> PO (Staging)
         <span class="nav-badge" id="badge-find">—</span>
-      </div>
-      <div class="nav-item" id="nav-searchdbc" onclick="setMode('searchdbc')">
-        <span class="nav-icon">&#9672;</span> Search PO DBC
-        <span class="nav-badge" id="badge-searchdbc">&#8212;</span>
-      </div>
-      <div class="nav-item" id="nav-list" onclick="setMode('list')">
-        <span class="nav-icon">!</span> Error PO
-        <span class="nav-badge" id="badge-list">—</span>
-      </div>
-      <div class="nav-item" id="nav-count" onclick="setMode('count')">
-        <span class="nav-icon">≡</span> PO Line (AX)
+      </button>
+      <button class="nav-item" type="button" id="nav-searchdbc" onclick="setMode('searchdbc')">
+        <span class="nav-icon" aria-hidden="true">&#9672;</span> PO (DBC)
+        <span class="nav-badge" id="badge-searchdbc">—</span>
+      </button>
+      <div class="sidebar-section-label">Check on AX</div>
+      <button class="nav-item" type="button" id="nav-count" onclick="setMode('count')">
+        <span class="nav-icon" aria-hidden="true">≡</span> PO Line
         <span class="nav-badge" id="badge-count">—</span>
-      </div>
-      <div class="nav-item" id="nav-item" onclick="setMode('item')">
-        <span class="nav-icon">◈</span> Check Item On AX
+      </button>
+      <button class="nav-item" type="button" id="nav-item" onclick="setMode('item')">
+        <span class="nav-icon" aria-hidden="true">◈</span> Item
         <span class="nav-badge" id="badge-item">—</span>
-      </div>
-      <div class="nav-item" id="nav-unit" onclick="setMode('unit')">
-        <span class="nav-icon">◇</span> Check Unit On AX
+      </button>
+      <button class="nav-item" type="button" id="nav-unit" onclick="setMode('unit')">
+        <span class="nav-icon" aria-hidden="true">◇</span> Unit
         <span class="nav-badge" id="badge-unit">—</span>
-      </div>
-      <div class="nav-item" id="nav-update" onclick="setMode('update')">
-        <span class="nav-icon">⊞</span> Pack / Roll
+      </button>
+      <button class="nav-item" type="button" id="nav-update" onclick="setMode('update')">
+        <span class="nav-icon" aria-hidden="true">⊞</span> Pack / Roll
         <span class="nav-badge" id="badge-update">—</span>
-      </div>
-      <div class="nav-item" id="nav-packroll" onclick="setMode('packroll')">
-        <span class="nav-icon">⧉</span> QTY Pack/Roll
+      </button>
+      <button class="nav-item" type="button" id="nav-packroll" onclick="setMode('packroll')">
+        <span class="nav-icon" aria-hidden="true">⧉</span> QTY Pack/Roll
         <span class="nav-badge" id="badge-packroll">—</span>
-      </div>
-      <div class="nav-item" id="nav-compare" onclick="setMode('compare')">
-        <span class="nav-icon">⇄</span> Compare PO Stg vs PO AX
+      </button>
+      <div class="sidebar-section-label">Compare</div>
+      <button class="nav-item" type="button" id="nav-compare" onclick="setMode('compare')">
+        <span class="nav-icon" aria-hidden="true">⇄</span> Staging vs AX
         <span class="nav-badge" id="badge-compare">—</span>
-      </div>
-      <div class="nav-item" id="nav-comparedbc" onclick="setMode('comparedbc')">
-        <span class="nav-icon">&#8644;</span> Compare PO Stg vs PO DBC
+      </button>
+      <button class="nav-item" type="button" id="nav-comparedbc" onclick="setMode('comparedbc')">
+        <span class="nav-icon" aria-hidden="true">&#8644;</span> Staging vs DBC
         <span class="nav-badge" id="badge-comparedbc">—</span>
-      </div>
-      <div class="nav-item" id="nav-check" onclick="setMode('check')">
-        <span class="nav-icon">✓</span> BotPO Checking
+      </button>
+      <div class="sidebar-section-label">Actions</div>
+      <button class="nav-item" type="button" id="nav-list" onclick="setMode('list')">
+        <span class="nav-icon" aria-hidden="true">!</span> Error PO
+        <span class="nav-badge" id="badge-list">—</span>
+      </button>
+      <button class="nav-item" type="button" id="nav-check" onclick="setMode('check')">
+        <span class="nav-icon" aria-hidden="true">✓</span> BotPO Checking
         <span class="nav-badge" id="badge-check">—</span>
-      </div>
-      <div class="nav-item" id="nav-updatestaging" onclick="setMode('updatestaging')">
-        <span class="nav-icon">↑</span> Update Staging Status
+      </button>
+      <button class="nav-item" type="button" id="nav-updatestaging" onclick="setMode('updatestaging')">
+        <span class="nav-icon" aria-hidden="true">↑</span> Update Staging Status
         <span class="nav-badge" id="badge-updatestaging">—</span>
-      </div>
+      </button>
+      </nav>
 
-      <div class="sidebar-section-label" style="margin-top:12px;">History</div>
+      <div class="sidebar-section-label">History</div>
       <div id="history-list"></div>
 
-      <div style="margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);line-height:1.8;">
-          WEBHOOK ENDPOINT<br>
-          <span id="endpoint-display" style="color:var(--text-muted);word-break:break-all;">Not configured</span>
-        </div>
+      <div class="sidebar-footer">
+        Webhook endpoint<br>
+        <span id="endpoint-display">Not configured</span>
       </div>
     </aside>
 
@@ -161,8 +152,8 @@
               spellcheck="false" onkeydown="if(event.key==='Enter') runQuery()" />
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
-            <button class="run-btn" id="run-btn" onclick="runQuery()">▶ RUN</button>
-            <button id="item-clear-btn" onclick="clearItemInputs()" style="display:none;padding:6px 18px;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);font-family:var(--mono);font-size:12px;font-weight:600;border-radius:8px;cursor:pointer;letter-spacing:0.05em;transition:all 0.15s;" onmouseover="this.style.borderColor='var(--red)';this.style.color='var(--red)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">✕ CLEAR</button>
+            <button class="run-btn" id="run-btn" type="button" onclick="runQuery()">▶ RUN</button>
+            <button class="clear-btn" id="item-clear-btn" type="button" onclick="clearItemInputs()" style="display:none;">✕ Clear</button>
           </div>
         </div>
       </div>
@@ -170,13 +161,7 @@
       <div style="padding: 10px 28px 0;">
         <div class="sql-preview">
           <div class="sql-preview-header">
-            <span
-              style="width:8px;height:8px;border-radius:50%;background:var(--border-accent);display:inline-block;"></span>
-            <span
-              style="width:8px;height:8px;border-radius:50%;background:var(--border-accent);display:inline-block;margin-left:4px;"></span>
-            <span
-              style="width:8px;height:8px;border-radius:50%;background:var(--border-accent);display:inline-block;margin-left:4px;"></span>
-            <span class="sql-preview-title">SQL PREVIEW</span>
+            <span class="sql-preview-title">SQL Preview</span>
           </div>
           <div class="sql-preview-body" id="sql-preview"></div>
         </div>
@@ -184,27 +169,26 @@
 
       <div class="results-area" id="results-area">
         <div class="state-box">
-          <div class="state-icon">⬡</div>
-          <span>Select a query mode and enter a PO number</span>
-          <span style="font-size:11px;color:var(--text-dim);">Results will appear here</span>
+          <div class="state-icon" aria-hidden="true">⬡</div>
+          <span>Pick a mode on the left, enter a PO number, then press Run</span>
         </div>
       </div>
     </main>
   </div>
 
   <!-- CONFIG MODAL -->
-  <div class="config-modal" id="config-modal">
+  <div class="config-modal" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="config-title">
     <div class="config-panel">
-      <div class="config-title">
-        ⚙ Connection Settings
-        <button class="config-close" onclick="closeConfig()">✕</button>
+      <div class="config-title" id="config-title">
+        Connection Settings
+        <button class="config-close" type="button" onclick="closeConfig()" aria-label="Close settings">✕</button>
       </div>
       <div class="field-group">
-        <div class="field-label">n8n Webhook URL</div>
+        <label class="field-label" for="cfg-webhook">n8n Webhook URL</label>
         <input class="field-input" id="cfg-webhook" type="text" placeholder="http://localhost:5678/webhook/po-query" />
       </div>
       <div class="field-group">
-        <div class="field-label">Authorization Header (optional)</div>
+        <label class="field-label" for="cfg-auth">Authorization Header (optional)</label>
         <input class="field-input" id="cfg-auth" type="text" placeholder="Bearer eyJ..." />
       </div>
       <div class="config-note">
@@ -217,7 +201,7 @@
         <b>check</b> = BotPO Checking &nbsp;|&nbsp; <b>updatestaging</b> = Update Staging Status<br>
         <b>Find</b> = Search PO (Staging) — its own n8n branch, same columns as <b>search</b>
       </div>
-      <button class="save-btn" onclick="saveConfig()">Save & Close</button>
+      <button class="save-btn" type="button" onclick="saveConfig()">Save Settings</button>
     </div>
   </div>
 

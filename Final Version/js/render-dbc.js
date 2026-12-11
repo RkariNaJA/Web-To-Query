@@ -23,7 +23,7 @@ function renderSearchDBC(raw, po) {
 
   const summaryHTML = `
     <div class="summary-row">
-      <div class="summary-card"><div class="summary-label">Header Rows</div><div class="summary-value" style="color:#38bdf8;" id="dbc-summary-header-count">${header.length}</div></div>
+      <div class="summary-card"><div class="summary-label">Header Rows</div><div class="summary-value" style="color:var(--text-primary);" id="dbc-summary-header-count">${header.length}</div></div>
       <div class="summary-card"><div class="summary-label">Line Rows</div><div class="summary-value blue" id="dbc-summary-lines-count">${lines.length}</div></div>
       <div class="summary-card"><div class="summary-label">Total Qty</div><div class="summary-value" id="dbc-summary-totalqty">${fmt(totalQty, 4)}</div></div>
       <div class="summary-card"><div class="summary-label">Total Amount</div><div class="summary-value" id="dbc-summary-totalamt">${parseFloat(totalAmt).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div></div>
@@ -68,21 +68,21 @@ function renderSearchDBC(raw, po) {
     ${summaryHTML}
     <div class="results-meta">
       <span class="results-count">PO <strong>${po}</strong> —
-        <span style="color:#38bdf8" id="dbc-meta-header-count">${header.length} Header</span> ·
+        <span style="color:var(--text)" id="dbc-meta-header-count">${header.length} Header</span> ·
         <span style="color:var(--accent)" id="dbc-meta-lines-count">${lines.length} Lines</span>
       </span>
       <span class="tag tag-searchdbc">SEARCH PO DBC</span>
       <button onclick="exportDBCToExcel()" style="margin-left:auto;padding:5px 14px;background:var(--surface2);border:1px solid var(--green);color:var(--green);font-family:var(--mono);font-size:11px;border-radius:6px;cursor:pointer;letter-spacing:0.05em;font-weight:600;transition:all 0.15s;" onmouseover="this.style.background='var(--green-glow)'" onmouseout="this.style.background='var(--surface2)'">&#11015; Export Excel</button>
     </div>
     <div style="display:flex;align-items:center;gap:10px;padding:0 28px 8px;">
-      <div style="font-family:var(--mono);font-size:10px;color:#38bdf8;letter-spacing:0.1em;text-transform:uppercase;">&#9472;&#9472; Header</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;">&#9472;&#9472; Header</div>
       <button id="dbc-header-toggle" onclick="const s=document.getElementById('searchdbc-header-section'),b=document.getElementById('dbc-header-toggle');if(s.style.display==='none'){s.style.display='';b.textContent='▼ Hide';}else{s.style.display='none';b.textContent='▶ Show';}"
-        style="padding:2px 10px;background:var(--surface2);border:1px solid #38bdf8;color:#38bdf8;font-family:var(--mono);font-size:10px;border-radius:4px;cursor:pointer;letter-spacing:0.05em;">▼ Hide</button>
+        style="padding:2px 10px;background:var(--surface2);border:1px solid var(--border-accent);color:var(--accent);font-family:var(--mono);font-size:11px;border-radius:4px;cursor:pointer;letter-spacing:0.05em;">▼ Hide</button>
     </div>
     <div id="searchdbc-header-section">
       <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:4px 28px 8px;">
         <div style="display:flex;flex-direction:column;gap:4px;">
-          <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Created</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Created</div>
           <select id="dbc-h-filter-created" onchange="applyDBCHeaderFilter()"
             style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:160px;">
             <option value="">All</option>
@@ -90,7 +90,7 @@ function renderSearchDBC(raw, po) {
           </select>
         </div>
         <div style="display:flex;flex-direction:column;gap:4px;">
-          <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Exported</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Exported</div>
           <select id="dbc-h-filter-exported" onchange="applyDBCHeaderFilter()"
             style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:160px;">
             <option value="">All</option>
@@ -107,10 +107,10 @@ function renderSearchDBC(raw, po) {
         </table>
       </div>
     </div>
-    <div style="padding:10px 28px 8px;font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;">&#9472;&#9472; Lines</div>
+    <div style="padding:10px 28px 8px;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;">&#9472;&#9472; Lines</div>
     <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:4px 28px 8px;">
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Created</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Created</div>
         <select id="dbc-l-filter-created" onchange="applyDBCLinesFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:160px;">
           <option value="">All</option>
@@ -118,7 +118,7 @@ function renderSearchDBC(raw, po) {
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Exported</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Exported</div>
         <select id="dbc-l-filter-exported" onchange="applyDBCLinesFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:160px;">
           <option value="">All</option>
@@ -126,7 +126,7 @@ function renderSearchDBC(raw, po) {
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Item ID</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Item ID</div>
         <select id="dbc-l-filter-itemid" onchange="applyDBCLinesFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:130px;">
           <option value="">All</option>
@@ -134,7 +134,7 @@ function renderSearchDBC(raw, po) {
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Size Fabric</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Size Fabric</div>
         <select id="dbc-l-filter-sizefab" onchange="applyDBCLinesFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
           <option value="">All</option>
@@ -142,7 +142,7 @@ function renderSearchDBC(raw, po) {
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Color ID</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Color ID</div>
         <select id="dbc-l-filter-colorid" onchange="applyDBCLinesFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
           <option value="">All</option>
@@ -150,7 +150,7 @@ function renderSearchDBC(raw, po) {
         </select>
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Season</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">Season</div>
         <select id="dbc-l-filter-season" onchange="applyDBCLinesFilter()"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
           <option value="">All</option>

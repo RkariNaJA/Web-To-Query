@@ -39,10 +39,10 @@ npm run dev
 ```
 Web-To-Query/
 ├─ Final Version/        ★ the app in use — plain JS, no bundler
-│  ├─ index.html            markup + the sidebar that defines mode order
+│  ├─ index.html            markup + the grouped sidebar that defines mode order
 │  ├─ js/                   14 modules, loaded as plain scripts (no imports)
-│  │  ├─ core.js               MODES table, QUERY_TYPES, theme switching, shared state
-│  │  ├─ init.js               boot; restores the last mode from localStorage
+│  │  ├─ core.js               MODES table, QUERY_TYPES, appearance (system + Space), shared state
+│  │  ├─ init.js               boot; restores the last mode (defaults to search)
 │  │  ├─ config.js             webhook + auth settings, persisted to localStorage
 │  │  ├─ mode.js               per-mode query-bar layout and field labels
 │  │  ├─ query.js              Run Query — dispatches per mode, incl. the two parallel compares
@@ -55,11 +55,11 @@ Web-To-Query/
 │  │  ├─ export.js             export the current table to .xlsx
 │  │  ├─ history.js            past queries, kept client-side
 │  │  └─ reports.js            full-error popup + the Error / Unit / BotPO summary windows
-│  ├─ css/                  14 stylesheets, one per area + three themes.
-│  │                        depth.css and table-legibility.css are additive and
-│  │                        MUST load last (after space-theme.css) to win on
-│  │                        equal specificity — drop either <link> and the app
-│  │                        returns to its previous look with nothing else edited
+│  ├─ css/                  13 stylesheets, one per area. variables.css holds
+│  │                        the dark tokens; theme.css (light) and
+│  │                        space-theme.css re-declare tokens + a few
+│  │                        overrides. table-legibility.css is additive and
+│  │                        MUST load last to win on equal specificity
 │  └─ Version 1/            an earlier snapshot of this app
 ├─ po-query-react/       React + Vite port, at feature parity
 │  └─ src/reports/index.js  the same reports.js, synced by hand (see Notes)
@@ -75,23 +75,25 @@ Web-To-Query/
 
 ## Modes
 
-Thirteen, in sidebar order. `queryType` is what n8n receives and switches on.
+Thirteen, in sidebar order, under four group headings. The sidebar label is short because the
+group heading supplies the rest ("Check on AX › Item"); the results tag uses the full name from
+`MODES` in `core.js`. `queryType` is what n8n receives and switches on.
 
-| # | Mode key | Sidebar label | `queryType` sent |
-| - | -------- | ------------- | ---------------- |
-| 1 | `search` | Search BotPO (Staging) | `search` |
-| 2 | `find` | Search PO (Staging) | **`Find`** — not the mode key |
-| 3 | `searchdbc` | Search PO DBC | `searchdbc` |
-| 4 | `list` | Error PO | `list` |
-| 5 | `count` | PO Line (AX) | `count` |
-| 6 | `item` | Check Item On AX | `item` |
-| 7 | `unit` | Check Unit On AX | `unit` |
-| 8 | `update` | Pack / Roll | `update` |
-| 9 | `packroll` | QTY Pack/Roll | `packroll` |
-| 10 | `compare` | Compare PO Stg vs PO AX | **two calls:** `search` + `count`, plus `Find` if staging comes back empty |
-| 11 | `comparedbc` | Compare PO Stg vs PO DBC | **two calls:** `search` + `searchdbc` |
-| 12 | `check` | BotPO Checking | `check` |
-| 13 | `updatestaging` | Update Staging Status | `updatestaging` |
+| # | Group | Mode key | Sidebar label | Results tag (`MODES`) | `queryType` sent |
+| - | ----- | -------- | ------------- | --------------------- | ---------------- |
+| 1 | Search | `search` | BotPO (Staging) | SEARCH BOTPO (STAGING) | `search` |
+| 2 | Search | `find` | PO (Staging) | SEARCH PO (STAGING) | **`Find`** — not the mode key |
+| 3 | Search | `searchdbc` | PO (DBC) | SEARCH PO DBC | `searchdbc` |
+| 4 | Check on AX | `count` | PO Line | PO LINE (AX) | `count` |
+| 5 | Check on AX | `item` | Item | CHECK ITEM ON AX | `item` |
+| 6 | Check on AX | `unit` | Unit | CHECK UNIT ON AX | `unit` |
+| 7 | Check on AX | `update` | Pack / Roll | PACK / ROLL | `update` |
+| 8 | Check on AX | `packroll` | QTY Pack/Roll | QTY PACK/ROLL | `packroll` |
+| 9 | Compare | `compare` | Staging vs AX | COMPARE STG vs PO AX | **two calls:** `search` + `count`, plus `Find` if staging comes back empty |
+| 10 | Compare | `comparedbc` | Staging vs DBC | COMPARE STG vs PO DBC | **two calls:** `search` + `searchdbc` |
+| 11 | Actions | `list` | Error PO | ERROR PO | `list` |
+| 12 | Actions | `check` | BotPO Checking | BOTPO CHECKING | `check` |
+| 13 | Actions | `updatestaging` | Update Staging Status | UPDATE STAGING STATUS | `updatestaging` |
 
 The two **compare** modes are the only ones that fire more than one request; both run in parallel and
 render once both resolve.
@@ -244,7 +246,12 @@ each rule's condition:
 
 ## Features
 
-- **Three themes** — dark, light, and `space`. Set on `data-theme`; the choice persists.
+- **Appearance follows the OS.** Dark or light comes from `prefers-color-scheme` and flips live when
+  the system setting changes — there is no in-app light/dark switch. **Space** is the one opt-in
+  theme (the ✦ Space button). `applyAppearance()` in `core.js` sets `data-theme` on `<html>`
+  (absent = dark, `light`, or `space`).
+- **Connection status** in the header reads *Ready* when a webhook is configured and *No webhook*
+  (hollow yellow dot) when it isn't. It reflects configuration only — it does not ping n8n.
 - **Excel export** of whatever the table currently shows, filters included.
 - **Query history**, client-side only.
 - **Per-column filters** on the wider result sets.
@@ -309,6 +316,8 @@ loses them:
 | `po_webhook` | the n8n webhook URL |
 | `po_auth` | auth token, if the webhook needs one |
 | `po_mode` | last mode used, restored on reload |
+| `po_space` | `1` when the Space theme is on; absent otherwise |
+| `po_theme` | the theme **currently applied** (`dark` / `light` / `space`), written by `applyAppearance()` and read by `reports.js` to theme its popups. Not a preference — don't set it by hand |
 
 > ⚠️ **`po_auth` is a token sitting in `localStorage`**, readable by any script running on the page.
 > Acceptable for an internal tool on a trusted machine; not something to point at a webhook that
@@ -340,10 +349,11 @@ carries no credentials at all.
   other broken in a way no test or build catches. The blank-row bug did exactly that: `a790440` fixed
   `Final Version`, and the React port went on counting `rows: [{}]` as a row until `59d7244`. When you
   change what `fetchQuery()` returns, or what a mode does with it, **change both or note why not.**
-- ⚠️ **Renaming a tab means editing two places.** The sidebar label lives in `index.html`; the tag
-  drawn on the results header lives in the `MODES` table in `js/core.js`. Change one and the app
-  calls the same mode two different names. The React port keeps both in `src/constants.js`
-  (`NAV_ITEMS` and `MODES`) and a third copy in `SearchTab.jsx`.
+- ⚠️ **Renaming a tab means editing two places.** The short sidebar label lives in `index.html`
+  under its group heading; the full tag drawn on the results header lives in the `MODES` table in
+  `js/core.js`. The two are deliberately worded differently (see the Modes table) but must still
+  name the same thing. The React port keeps both in `src/constants.js` (`NAV_ITEMS` and `MODES`)
+  and a third copy in `SearchTab.jsx` — and still uses the old flat, ungrouped labels.
 - `js/` modules are **plain scripts, not ES modules** — they share globals and depend on the load
   order in `index.html`. Adding a file means adding a `<script>` tag.
 - ⚠️ **Backslash escapes die inside the summary popups.** Their code lives in a template literal, so
@@ -352,11 +362,30 @@ carries no credentials at all.
   the generated code (`/[\\s,;]+/`), and remember `\n` / `\t` are worse, becoming real newlines and
   tabs that break a regex literal outright. This does **not** show up in `node --check reports.js`,
   which only sees a string; it only shows up in a browser.
-- ⚠️ **Re-rendered popup markup has to be re-themed.** Light and `space` are applied by `applyTheme()`
+- ⚠️ **Re-rendered popup markup has to be re-themed.** Inside the report popups (not the main
+  page — that is `applyAppearance()` in `core.js`), light and `space` are applied by `applyTheme()`
   walking `[style]` attributes and swapping the dark hex values — so any function that rewrites
   `innerHTML` (every filter re-render) must call `applyTheme(container)` afterwards, or that section
   snaps back to the dark palette.
-- Adding a mode touches four places: `MODES` in `core.js`, the nav item in `index.html`, the query-bar
-  branch in `mode.js`, and the dispatch in `query.js` — plus a `tag-*` / `active-*` colour pair in the
-  CSS.
+- Adding a mode touches four places: `MODES` in `core.js`, the nav `<button>` in `index.html` (under
+  the right group heading), the query-bar branch in `mode.js`, and the dispatch in `query.js`. No
+  CSS is needed: every mode shares one active style (`.nav-item[aria-current="page"]`, set by
+  `setMode()`) and one neutral `.tag`. The `tag-*` / `active-*` class names `MODES` still emits are
+  harmless leftovers with no rules behind them.
+- **Styling rules since the 2026-09 redesign** (Apple's HIG, applied as web principles):
+  - *One colour, one meaning.* Blue (`--accent`) = interactive / selected; green = match / OK;
+    red = mismatch / error; yellow = numbers / pending; purple = the compared-to source (AX or
+    DBC); teal = diff. Modes get no hue of their own — don't reintroduce per-mode colours.
+  - *Use tokens, not hex.* Every text token clears 4.5:1 on its surface in all three themes; the
+    figures are commented in `variables.css` and `theme.css`. A new colour needs a dark, light and
+    space value, and a contrast check in each.
+  - *Nothing below `--fs-label` (11px).* The desktop floor is 10pt; 9–10px labels were the most
+    common failure before the redesign.
+  - *The one bold element* is the red margin bar on mismatched compare rows
+    (`tr.row-mismatch td:first-child` in `results.css`) and on the verdict summary cards. It repeats
+    the pinned column's `box-shadow`, so if you change `--pin-shadow` in `table-legibility.css`,
+    check that rule too.
+  - *Keyboard first.* Nav and history rows are `<button>`s; `:focus-visible` draws the ring
+    (`base.css`). Don't turn clickable things back into `<div onclick>`.
+  - *Motion is optional.* `base.css` zeroes animations under `prefers-reduced-motion`.
 - `Version/` and `Final Version/Version 1/` are kept for reference. Neither is wired to anything.

@@ -3,7 +3,10 @@ function setMode(m) {
   mode = m;
   Object.keys(MODES).forEach(id => {
     const el = document.getElementById('nav-' + id);
-    if (el) el.className = 'nav-item' + (m === id ? ' ' + MODES[id].navClass : '');
+    if (!el) return;
+    el.className = 'nav-item' + (m === id ? ' ' + MODES[id].navClass : '');
+    if (m === id) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
   });
   localStorage.setItem('po_mode', m);
   const isUpdate = m === 'updatestaging';
@@ -100,13 +103,13 @@ ${kw('WHERE')} PURCHID ${kw('=')} ${vl("'" + po + "'")}
   ${kw('AND')} EXECUTIONID ${kw('=')} ${vl("'" + execId + "'")}
   ${kw('AND')} TRANSFERSTATUS ${kw('=')} ${vl('2')};`;
   } else if (mode === 'searchdbc') {
-    el.innerHTML = `<span style="color:#38bdf8">── QUERY 1 (DBC Header)</span>
+    el.innerHTML = `<span style="color:var(--accent)">── QUERY 1 (DBC Header)</span>
 ${kw('SELECT')} CREATEDATETIME, EXPORTDATETIME, STATUS, VENDORAXACCOUNT,
        COMPANY, PURCHID, ORDERACCOUNT, INVOICEACCOUNT, CURRENCYCODE
 ${kw('FROM')} PO_HEADER_DBC
 ${kw('WHERE')} PURCHID ${kw('=')} ${vl("'" + po + "'")}
 
-<span style="color:#38bdf8">── QUERY 2 (DBC Lines)</span>
+<span style="color:var(--accent)">── QUERY 2 (DBC Lines)</span>
 ${kw('SELECT')} LINENUMBER, CREATEDATETIME, EXPORTDATETIME, STATUS,ITEMID,
        PURCHQTY, PURCHPRICE, LINEAMOUNT, JOBNUMBER, INVENTSTATUS,
        SEASON, COLORID, COLORNAME, SIZEIDFABRIC, SIZEID, COMPANY, SITEID, LOCATIONID
@@ -157,7 +160,7 @@ ${kw('FROM')} PURCHLINE ${kw('WHERE')} PURCHID ${kw('=')} ${vl("'" + po + "'")};
 ${kw('SELECT')} LINENUMBER, INVENTSIZEID, INVENTCOLORID, INVENTSTYLEID, PURCHQTY, PURCHPRICE, LINEAMOUNT, TRANSFERSTATUS
 ${kw('FROM')} DMFPURCHLINEENTITY ${kw('WHERE')} PURCHID ${kw('=')} ${vl("'" + po + "'")} <span style="color:var(--text-dim)">…MAX EXECUTIONID…</span>
 
-<span style="color:#e879f9">── QUERY 2 (DBC Lines — MAX CREATEDATETIME per line)</span>
+<span style="color:var(--purple)">── QUERY 2 (DBC Lines — MAX CREATEDATETIME per line)</span>
 ${kw('SELECT')} LINENUMBER, SIZEID, COLORID, SEASON, PURCHQTY, PURCHPRICE, LINEAMOUNT, STATUS, CREATEDATETIME
 ${kw('FROM')} PO_LINES_DBC ${kw('WHERE')} PURCHID ${kw('=')} ${vl("'" + po + "'")}
 <span style="color:var(--text-dim)">  [client deduplicates: MAX(CREATEDATETIME) per LINENUMBER]</span>;`;

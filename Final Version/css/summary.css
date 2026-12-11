@@ -21,54 +21,36 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Top-line gradient accent */
-.summary-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
-  transition: opacity 0.2s;
-}
-
 .summary-card:hover {
   border-color: var(--border-bright);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
+/* The verdict cards: a solid 3px bar on the leading edge plus a tinted
+   face. The bar keeps them distinguishable without colour vision; the
+   value inside already says Match / Mismatch in words. */
 .summary-card.highlight-match {
-  border-color: rgba(62, 207, 142, 0.35);
-  background: rgba(62, 207, 142, 0.04);
-  box-shadow: 0 0 14px rgba(62, 207, 142, 0.06);
-}
-
-.summary-card.highlight-match::before {
-  background: linear-gradient(90deg, transparent, rgba(62, 207, 142, 0.55), transparent);
+  border-color: rgba(62, 207, 142, 0.4);
+  background: var(--green-glow);
+  box-shadow: inset 3px 0 0 var(--green);
 }
 
 .summary-card.highlight-mismatch {
-  border-color: rgba(255, 107, 114, 0.35);
-  background: rgba(255, 107, 114, 0.04);
-  box-shadow: 0 0 14px rgba(255, 107, 114, 0.06);
-}
-
-.summary-card.highlight-mismatch::before {
-  background: linear-gradient(90deg, transparent, rgba(255, 107, 114, 0.55), transparent);
+  border-color: rgba(255, 107, 114, 0.45);
+  background: var(--red-glow);
+  box-shadow: inset 3px 0 0 var(--red);
 }
 
 .summary-label {
-  font-family: var(--mono);
-  font-size: 9px;
-  color: var(--text-dim);
-  letter-spacing: 0.13em;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .summary-sub {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: var(--fs-label);
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -76,46 +58,39 @@
 .summary-value {
   font-family: var(--mono);
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.01em;
   line-height: 1.15;
 }
 
-/* Coloured glow on key numbers */
+/* Coloured key numbers */
 .summary-value.green {
   color: var(--green);
-  text-shadow: 0 0 22px rgba(62, 207, 142, 0.42);
 }
 
 .summary-value.red {
   color: var(--red);
-  text-shadow: 0 0 22px rgba(255, 107, 114, 0.42);
 }
 
 .summary-value.blue {
   color: var(--accent-bright);
-  text-shadow: 0 0 22px rgba(91, 156, 246, 0.35);
 }
 
 .summary-value.purple {
   color: var(--purple);
-  text-shadow: 0 0 22px rgba(167, 139, 250, 0.35);
 }
 
 .summary-value.orange {
   color: var(--orange);
-  text-shadow: 0 0 22px rgba(251, 146, 60, 0.35);
 }
 
 .summary-value.teal {
   color: var(--teal);
-  text-shadow: 0 0 22px rgba(45, 212, 191, 0.35);
 }
 
 .summary-value.pink {
-  color: #f472b6;
-  text-shadow: 0 0 22px rgba(244, 114, 182, 0.35);
+  color: var(--text-primary);
 }
 
 .summary-value.small {

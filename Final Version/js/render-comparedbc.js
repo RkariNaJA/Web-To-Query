@@ -77,7 +77,7 @@ function renderCompareDBC(stagingRows, dbcLines, po) {
       <div class="summary-card ${qtyMatch ? 'highlight-match' : 'highlight-mismatch'}">
         <div class="summary-label">Total QTY Staging</div>
         <div class="summary-value blue">${fmt(stgTotalQty, 4)}</div>
-        <div class="summary-sub" style="color:#e879f9">DBC: ${fmt(dbcTotalQty, 4)}</div>
+        <div class="summary-sub" style="color:var(--purple)">DBC: ${fmt(dbcTotalQty, 4)}</div>
       </div>
       <div class="summary-card ${qtyMatch ? 'highlight-match' : 'highlight-mismatch'}">
         <div class="summary-label">QTY Diff (DBC &#8722; Stg)</div>
@@ -87,7 +87,7 @@ function renderCompareDBC(stagingRows, dbcLines, po) {
       <div class="summary-card ${amtMatch ? 'highlight-match' : 'highlight-mismatch'}">
         <div class="summary-label">Total Amount Staging</div>
         <div class="summary-value blue">${fmt(stgTotalAmt, 2)}</div>
-        <div class="summary-sub" style="color:#e879f9">DBC: ${fmt(dbcTotalAmt, 2)}</div>
+        <div class="summary-sub" style="color:var(--purple)">DBC: ${fmt(dbcTotalAmt, 2)}</div>
       </div>
       <div class="summary-card ${amtMatch ? 'highlight-match' : 'highlight-mismatch'}">
         <div class="summary-label">Amount Diff (DBC &#8722; Stg)</div>
@@ -200,7 +200,7 @@ function renderCompareDBC(stagingRows, dbcLines, po) {
   };
   const mkSel = (id, label, opts) => `
     <div style="display:flex;flex-direction:column;gap:4px;">
-      <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;">${label}</div>
       <select id="${id}" onchange="applyCompareDBC()"
         style="background:var(--surface2);border:1px solid var(--border);color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;min-width:110px;">
         <option value="">All</option>
@@ -214,7 +214,7 @@ function renderCompareDBC(stagingRows, dbcLines, po) {
       <span class="results-count">
         Comparing PO <strong>${po}</strong> &#8212;
         <span style="color:var(--accent)" id="comparedbc-stg-count">${stagingRows.length} Staging</span> vs
-        <span style="color:#e879f9">${dbcLinesDeduped.length} DBC Lines</span>
+        <span style="color:var(--purple)">${dbcLinesDeduped.length} DBC Lines</span>
       </span>
       <span class="tag tag-comparedbc">COMPARE STG vs DBC</span>
       ${allMatch ? '<span class="tag tag-ok">&#10003; FULL MATCH</span>' : `<span class="tag tag-list">&#10007; ${issueCount} ISSUE${issueCount !== 1 ? 'S' : ''}</span>`}

@@ -7,39 +7,8 @@ header {
   align-items: center;
   gap: 16px;
   padding: 0 24px;
-  background: linear-gradient(180deg, var(--surface3) 0%, var(--surface) 100%);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Rainbow top-stripe */
-header::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  background: linear-gradient(90deg,
-      transparent 0%,
-      var(--accent) 20%,
-      var(--purple) 55%,
-      var(--teal) 80%,
-      transparent 100%);
-  opacity: 0.65;
-}
-
-/* Soft glow behind logo area */
-header::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 300px;
-  height: 100%;
-  background: radial-gradient(ellipse at 60px center, rgba(91, 156, 246, 0.07) 0%, transparent 70%);
-  pointer-events: none;
 }
 
 /* ── Logo ── */
@@ -47,80 +16,93 @@ header::after {
   display: flex;
   align-items: center;
   gap: 11px;
-  position: relative;
-  z-index: 1;
 }
 
 .logo-icon {
-  width: 31px;
-  height: 31px;
-  background: linear-gradient(145deg, #5b9cf6 0%, #3672d8 55%, #5046e8 100%);
+  width: 30px;
+  height: 30px;
+  background: var(--accent-fill);
+  color: #fff;
   border-radius: 8px;
   display: grid;
   place-items: center;
   font-size: 15px;
-  box-shadow:
-    0 0 0 1px rgba(91, 156, 246, 0.3),
-    0 0 18px rgba(91, 156, 246, 0.45),
-    0 3px 8px rgba(0, 0, 0, 0.5);
-  transition: box-shadow 0.35s ease, transform 0.35s ease;
-  cursor: default;
-}
-
-.logo-icon:hover {
-  box-shadow:
-    0 0 0 1px rgba(91, 156, 246, 0.5),
-    0 0 30px rgba(91, 156, 246, 0.65),
-    0 3px 10px rgba(0, 0, 0, 0.5);
-  transform: scale(1.1) rotate(-4deg);
 }
 
 .logo-text {
   font-family: var(--mono);
   font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  background: linear-gradient(135deg, var(--text-primary) 20%, var(--accent-bright) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
 }
 
 .header-divider {
   width: 1px;
   height: 22px;
-  background: linear-gradient(180deg, transparent, var(--border-bright), transparent);
-  margin: 0 8px;
+  background: var(--border-accent);
+  margin: 0 4px;
 }
 
 .header-sub {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--fs-label);
   color: var(--text-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
-/* ── Status dot ── */
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Header buttons (Space, Settings) — 28px desktop control height ── */
+.header-btn {
+  height: 28px;
+  padding: 0 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border-accent);
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-btn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+
+/* ── Connection status — reflects whether a webhook is configured ── */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--green);
+}
+
 .status-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 8px var(--green), 0 0 16px var(--green-glow-strong);
-  animation: statusPulse 2.8s ease-in-out infinite;
+  background: currentColor;
 }
 
-@keyframes statusPulse {
-
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 8px var(--green), 0 0 16px var(--green-glow-strong);
-  }
-
-  50% {
-    opacity: 0.4;
-    box-shadow: 0 0 4px var(--green), 0 0 6px rgba(62, 207, 142, 0.12);
-  }
+.status.is-unset {
+  color: var(--yellow);
 }
 
+/* Unset state gets a hollow dot, so the difference is shape as well as colour */
+.status.is-unset .status-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+}

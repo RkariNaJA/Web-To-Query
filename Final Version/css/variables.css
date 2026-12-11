@@ -1,53 +1,63 @@
 /* ================================================================
-   PO · QUERY  —  High-Fidelity Data Terminal
-   ================================================================ */
+   PO · QUERY  —  Tokens (dark appearance; light + space in theme files)
+   ================================================================
+   Contrast figures are WCAG ratios against the surface they sit on.
+   Every text token clears 4.5:1 — --text-dim included, because it is
+   used for real labels (section heads, prefixes, placeholders).
+
+   Colour roles — one colour, one meaning:
+     accent  = interactive / current selection
+     green   = match, OK          red    = mismatch, error
+     yellow  = numbers, pending   purple = AX source   teal = diff
+   Modes no longer get their own hue; the label names the mode. */
 
 :root {
-  /* ── Core surfaces ── */
-  --bg: #060810;
-  --surface: #0b0e18;
-  --surface2: #10141f;
-  --surface3: #161c2c;
-  --border: #1c2235;
-  --border-accent: #293050;
-  --border-bright: #3a4d70;
+  /* ── Surfaces ── */
+  --bg: #0b0d12;
+  --surface: #11141b;
+  --surface2: #161a23;
+  --surface3: #1d222d;
+  --border: #242a36;
+  --border-accent: #313948;
+  --border-bright: #4a566c;
 
-  /* ── Text layers ── */
-  --text-primary: #edf1fb;
-  --text: #c2ccdf;
-  --text-muted: #546080;
-  --text-dim: #2a3248;
+  /* ── Text ── */
+  --text-primary: #eef1f6;   /* 16.5:1 on bg */
+  --text: #cdd4e0;           /* 13.0:1 on bg */
+  --text-muted: #8f9ab0;     /*  6.2:1 on surface2 */
+  --text-dim: #79849a;       /*  4.6:1 on surface2 */
 
-  /* ── Accent — electric cobalt ── */
-  --accent: #5b9cf6;
-  --accent-bright: #80b5ff;
-  --accent-glow: rgba(91, 156, 246, 0.14);
-  --accent-glow-strong: rgba(91, 156, 246, 0.34);
+  /* ── Accent ── */
+  --accent: #6ea8fa;         /* 7.6:1 on surface — text & rings */
+  --accent-bright: #8dbbfc;
+  --accent-fill: #2f6fe0;    /* button fill — white text 4.7:1 */
+  --accent-glow: rgba(110, 168, 250, 0.14);
+  --accent-glow-strong: rgba(110, 168, 250, 0.3);
 
-  /* ── Green — neon mint ── */
+  /* ── Status ── */
   --green: #3ecf8e;
   --green-glow: rgba(62, 207, 142, 0.11);
   --green-glow-strong: rgba(62, 207, 142, 0.28);
-
-  /* ── Red — hot coral ── */
   --red: #ff6b72;
   --red-glow: rgba(255, 107, 114, 0.11);
   --red-glow-strong: rgba(255, 107, 114, 0.28);
+  --yellow: #e8bb5c;
+  --yellow-glow: rgba(232, 187, 92, 0.13);
 
-  /* ── Others ── */
-  --yellow: #f0c060;
-  --yellow-glow: rgba(240, 192, 96, 0.13);
+  /* ── Data sources (compare tables) ── */
   --purple: #a78bfa;
   --purple-glow: rgba(167, 139, 250, 0.11);
   --purple-glow-strong: rgba(167, 139, 250, 0.28);
-  --orange: #fb923c;
-  --orange-glow: rgba(251, 146, 60, 0.11);
   --teal: #2dd4bf;
   --teal-glow: rgba(45, 212, 191, 0.11);
   --teal-glow-strong: rgba(45, 212, 191, 0.28);
+  --orange: #fb923c;
+  --orange-glow: rgba(251, 146, 60, 0.11);
 
   /* ── Typography ── */
   --mono: 'IBM Plex Mono', monospace;
   --sans: 'IBM Plex Sans', sans-serif;
+  --fs-label: 11px;          /* smallest text anywhere — 10pt desktop floor */
+  --fs-body: 13px;
+  --fs-data: 12.5px;
 }
-
